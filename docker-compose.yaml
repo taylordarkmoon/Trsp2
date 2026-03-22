@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: my_database
+      MYSQL_USER: my_user
+      MYSQL_PASSWORD: my_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - network
+
+  app:
+    env_file:
+            - ./app/.env
+    container_name: fastapi_server
+    restart: always
+    build:
+            context: ./app
+            dockerfile: Dockerfile
+    image: fastapi_server
+    ports:
+            - 8000:8000
+    volumes:
+            - ./app:/code
+    depends_on:
+            - db
+    networks:
+            - network
+    command:  ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+volumes:
+  db_data:
+
+networks:
+  network:
