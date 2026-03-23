@@ -6,9 +6,6 @@ from db.database import engine
 
 class UserService:
 
-    # def __init__(self, repository: BookRepository) -> None:
-    #     self.repository = repository
-
     def get_user(self) -> UserCreate:
 
         return self

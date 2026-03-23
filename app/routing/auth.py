@@ -24,7 +24,7 @@ def registration(data: Registration, response: Response):
      session.commit()
 
     token = auth_s.dumps({"id":str(value), "time": str(datetime.now())})
-    response.set_cookie(key="session_token", value=token, max_age=60, httponly=True)
+    response.set_cookie(key="session_token", value=token, max_age=300, httponly=True)
     return {"resalt": 'ok'}
 
 @router.post("/login")
@@ -32,7 +32,7 @@ def login(data: Login, response: Response):
     user = UserService.find_user(data)
     if user :
       token = auth_s.dumps({"id":str(user.id), "time": str(datetime.now())})
-      response.set_cookie(key="session_token", value=token, max_age=60, httponly=True, secure=False)
+      response.set_cookie(key="session_token", value=token, max_age=300, httponly=True, secure=False)
       return {"name": user.name, "email": user.email}
     else:
        response.status_code = 401

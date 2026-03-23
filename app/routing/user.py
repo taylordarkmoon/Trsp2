@@ -38,11 +38,11 @@ def get_user_data(
     time = data['time']
     user = UserService.get_user_id(id)
     if user:
-        visit_time = datetime.fromisoformat(time)
-        now = datetime.now().isoformat()
-
-# если прошло больше 3= и меньше 5 минут
-        if now - visit_time < 500 and now - visit_time >= 300:
+        format = "%Y-%m-%d %H:%M:%S.%f"
+        visit_time = datetime.strptime(time, format)
+        now = datetime.now()
+# если прошло больше 3= и меньше 5 мин
+        if (now - visit_time).total_seconds() < 300 and (now - visit_time).total_seconds() >= 180 :
            response.set_cookie(
                 key="session_token", 
                 value=token, 
